@@ -3,10 +3,11 @@
 A beautiful, plug-and-play social login integration for modern Filament PHP panels (v3/v4/v5).
 Supports Google, Facebook, GitHub, LinkedIn, and Microsoft OAuth seamlessly, and automatically retrieves user avatars.
 
-<p align="center">
-  <img src="screens/light.png" alt="Light Mode" width="45%" />
-  <img src="screens/dark.png" alt="Dark Mode" width="45%" />
-</p>
+### Light Mode
+![Light Mode](screens/light.png)
+
+### Dark Mode
+![Dark Mode](screens/dark.png)
 
 ## Table of Contents
 - [Installation](#installation)
