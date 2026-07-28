@@ -3,6 +3,18 @@
 A beautiful, plug-and-play social login integration for modern Filament PHP panels (v3/v4/v5).
 Supports Google, Facebook, GitHub, LinkedIn, and Microsoft OAuth seamlessly, and automatically retrieves user avatars.
 
+<p align="center">
+  <img src="screens/light.png" alt="Light Mode" width="45%" />
+  <img src="screens/dark.png" alt="Dark Mode" width="45%" />
+</p>
+
+## Table of Contents
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Obtaining Social Credentials](#obtaining-social-credentials)
+- [Microsoft & LinkedIn Support](#microsoft--linkedin-support)
+- [License](#license)
+
 ## Installation
 
 1. Install the package via composer:
@@ -59,7 +71,7 @@ public function panel(Panel $panel): Panel
 
 ## Configuration
 
-In your `.env` file, you can enable/disable providers and set your credentials. Only enabled providers will be shown on the login screen.
+In your `.env` file, you can enable/disable providers and set your credentials. Only enabled providers will be shown on the login screen. The package automatically injects these into `config/services.php` for you!
 
 ```env
 SOCIAL_LOGIN_REDIRECT=/admin
@@ -75,12 +87,18 @@ GOOGLE_CLIENT_SECRET=your-client-secret
 GOOGLE_REDIRECT_URI="${APP_URL}/auth/google/callback"
 ```
 
-Add your other keys similarly in `config/services.php` as per Laravel Socialite docs!
+## Obtaining Social Credentials
+
+For instructions on how to create the OAuth apps and obtain the `CLIENT_ID` and `CLIENT_SECRET` for each provider, please refer to the official [Laravel Socialite Documentation (v13.x)](https://laravel.com/docs/13.x/socialite).
+
+*Note: Ensure your exact `REDIRECT_URI` (e.g., `https://your-app.com/auth/google/callback`) is added to the allowed redirect URIs in the provider's developer console!*
 
 ## Microsoft & LinkedIn Support
 This package relies on Laravel Socialite natively for Google, Facebook and GitHub.
 For Microsoft and LinkedIn OpenID, be sure to install the community providers if you need them:
-`composer require socialiteproviders/microsoft socialiteproviders/linkedin-openid`
+```bash
+composer require socialiteproviders/microsoft socialiteproviders/linkedin-openid
+```
 
 ## License
 MIT
